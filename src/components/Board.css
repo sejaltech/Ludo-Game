@@ -1,0 +1,77 @@
+.board-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(15, 1fr);
+  width: min(480px, 96vw);
+  height: min(480px, 96vw);
+  border: 3px solid #3a3a5c;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #f5f0e8;
+  position: relative; /* tokens absolutely positioned inside */
+  box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+}
+
+/* ── GRID CELLS ── */
+.cell {
+  border: 0.5px solid #d0c8b8;
+  position: relative;
+}
+
+/* Home quadrants */
+.cell--home-r { background: #ffcdd2; }
+.cell--home-b { background: #bbdefb; }
+.cell--home-g { background: #c8e6c9; }
+.cell--home-y { background: #fff9c4; }
+
+/* Colored path columns */
+.cell--path-r { background: #ffcdd2; }
+.cell--path-b { background: #bbdefb; }
+.cell--path-g { background: #c8e6c9; }
+.cell--path-y { background: #fff9c4; }
+
+/* Center star */
+.cell--center { background: #ffffff; }
+
+/* Center triangles */
+.cell--tri-r { background: linear-gradient(135deg, #e53935 50%, #f5f0e8 50%); }
+.cell--tri-b { background: linear-gradient(225deg, #1e88e5 50%, #f5f0e8 50%); }
+.cell--tri-g { background: linear-gradient(315deg, #43a047 50%, #f5f0e8 50%); }
+.cell--tri-y { background: linear-gradient(45deg,  #fdd835 50%, #f5f0e8 50%); }
+
+/* Safe / star cells */
+.cell--safe { background: #ffe082; }
+
+/* ── TOKENS ── */
+.token {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid rgba(0, 0, 0, 0.35);
+  cursor: default;
+  transition: transform 0.12s, box-shadow 0.12s;
+}
+
+.token--selectable {
+  cursor: pointer;
+  animation: tokenPulse 0.7s infinite alternate;
+}
+
+.token--selectable:hover {
+  transform: scale(1.2);
+}
+
+@keyframes tokenPulse {
+  from {
+    box-shadow: 0 0 0 2px #fff, 0 0 0 4px #ffeb3b;
+  }
+  to {
+    box-shadow: 0 0 0 3px #fff, 0 0 0 7px #ff9800;
+  }
+}

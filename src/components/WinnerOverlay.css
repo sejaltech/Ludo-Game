@@ -1,0 +1,81 @@
+.winner-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 200;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.winner-box {
+  background: #16213e;
+  border-radius: 20px;
+  padding: 40px 48px;
+  text-align: center;
+  border: 2.5px solid;
+  box-shadow: 0 0 60px rgba(0,0,0,0.6);
+  animation: popIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes popIn {
+  from { transform: scale(0.7); opacity: 0; }
+  to   { transform: scale(1); opacity: 1; }
+}
+
+.winner-trophy {
+  font-size: 52px;
+  margin-bottom: 12px;
+}
+
+.winner-title {
+  font-size: 28px;
+  font-weight: 800;
+  margin-bottom: 8px;
+  letter-spacing: 1px;
+}
+
+.winner-subtitle {
+  font-size: 14px;
+  color: #888;
+  margin-bottom: 24px;
+}
+
+.winner-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Shared button styles (reuse from Sidebar) */
+.btn {
+  width: 100%;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.15s, transform 0.1s;
+  border: none;
+}
+
+.btn:active { transform: scale(0.97); }
+
+.btn--primary {
+  background: #e8d5b7;
+  color: #1a1a2e;
+}
+
+.btn--ghost {
+  background: transparent;
+  color: #666;
+  border: 1px solid #333;
+  font-size: 12px;
+}
+.btn--ghost:hover { color: #aaa; border-color: #555; }

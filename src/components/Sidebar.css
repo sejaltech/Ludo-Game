@@ -1,0 +1,83 @@
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 170px;
+  max-width: 200px;
+}
+
+.sidebar__dice-panel {
+  background: #16213e;
+  border-radius: 10px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.dice-display {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dice-empty {
+  width: 56px;
+  height: 56px;
+  background: #2a2a4e;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  color: #444;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.4);
+}
+
+.sidebar__status {
+  font-size: 11px;
+  color: #e8d5b7;
+  text-align: center;
+  min-height: 28px;
+  line-height: 1.4;
+}
+
+/* Buttons */
+.btn {
+  width: 100%;
+  padding: 9px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.15s, transform 0.1s;
+  border: none;
+}
+
+.btn:active { transform: scale(0.97); }
+
+.btn--primary {
+  background: #e8d5b7;
+  color: #1a1a2e;
+}
+.btn--primary:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn--secondary {
+  background: transparent;
+  color: #e8d5b7;
+  border: 1.5px solid #3a3a5c;
+}
+.btn--secondary:hover { border-color: #e8d5b7; }
+
+.btn--ghost {
+  background: transparent;
+  color: #666;
+  border: 1px solid #333;
+  font-size: 12px;
+}
+.btn--ghost:hover { color: #aaa; border-color: #555; }
